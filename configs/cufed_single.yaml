@@ -1,0 +1,6 @@
+base: base.yaml
+data:
+  name: cufed
+  task: single
+  marker: CUFED/event_type.json
+  importance: true           # keeps CLIP features shared with cufed_multi

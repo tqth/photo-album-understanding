@@ -1,0 +1,13 @@
+# torch and torchvision are expected to be installed already (Kaggle has them).
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+pillow
+pyyaml
+tabulate
+sentence-transformers
+fairscale
+clip @ git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+ram @ git+https://github.com/tqth/recognize-anything.git@825bf50643e3f62233640b3b35413d8af872e447

@@ -1,0 +1,6 @@
+base: base.yaml
+data:
+  name: cufed
+  task: multi
+  marker: CUFED/event_type.json
+  importance: true

@@ -1,0 +1,5 @@
+base: base.yaml
+data:
+  name: pec
+  task: single
+  marker: pec/images/birthday

@@ -1,0 +1,55 @@
+# Shared settings. Override any of them with: --set section.key=value
+paths:
+  features: /kaggle/working/outputs/features
+  outputs: /kaggle/working/outputs
+  ram_weights: auto          # auto: look for ram_swin_large_14m.pth under /kaggle/input
+
+data:
+  root: auto                 # auto: look for data.marker under /kaggle/input
+  exclude_images: []         # "<album folder>/<file>" of images that cannot be read
+  importance: false
+
+splits:
+  file: null                 # null: disjoint stratified folds generated from the seed
+  k: 5
+  seed: 42
+  allow_leakage: false       # must be true to run a file whose train and test sets overlap
+
+sampling:
+  max_images: 20
+  seed: 42
+
+extract:
+  chunk: 1024                # images per saved part
+  batch_size: 128
+  ram_batch_size: 16
+  cnn_batch_size: {efficientnet_b5: 32, efficientnet_b7: 16}
+  text_batch_size: 256
+  workers: 4
+
+train:
+  epochs: 15
+  batch_size: 32
+  lr: 0.001
+  hidden: 128
+  seed: 42
+
+importance:
+  C: 1.0
+  epsilon: 0.1
+  backend: auto              # auto: cuML if installed, else scikit-learn
+  sklearn_max_images: 15000  # training images kept when scikit-learn is used
+  top_k: [3, 5, 10]
+  segmenter:
+    epochs: 20
+    batch_size: 32
+    lr: 0.001
+    threshold: 1.0
+    thresholds: [0.8, 1.0, 1.2, 1.4, 1.6]
+
+benchmark:
+  warmup: 10
+  repeats: 50
+
+runtime:
+  max_hours: 11              # extraction stops cleanly before Kaggle's 12 h limit
